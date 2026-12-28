@@ -1,0 +1,133 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+enum PaymentStatus {
+  UNPAID
+  PAID
+}
+
+enum OrderStatus {
+  CONFIRMED
+  PREPARING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+model User {
+  role         Role     @default(CUSTOMER)
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String?
+  emailVerifiedAt DateTime?
+  createdAt    DateTime @default(now())
+  passwordChangedAt DateTime?
+  resetTokens  PasswordResetToken[]
+  orders       Order[]
+  reviews      Review[]
+  wishlist     WishlistItem[]
+}
+
+model Product {
+  id             String      @id
+  sku            String      @unique
+  name           String
+  category       String
+  priceCents     Int
+  compareAtCents Int?
+  summary        String
+  material       String
+  dimensions     String
+  imageUrl       String?
+  variants       String[]
+  tags           String[]    @default([])
+  stock          Int
+  active         Boolean     @default(true)
+  items          OrderItem[]
+  reviews        Review[]
+  wishlistedBy   WishlistItem[]
+
+  @@index([category])
+}
+
+model Order {
+  id            String      @id @default(cuid())
+  status        OrderStatus @default(CONFIRMED)
+  email         String?
+  paymentMethod String        @default("delivery")
+  paymentStatus PaymentStatus @default(UNPAID)
+  chargePesewas Int?
+  userId        String?
+  user          User?       @relation(fields: [userId], references: [id])
+  customerName  String
+  address       String
+  city          String
+  postalCode    String
+  phone         String
+  subtotalCents Int
+  shippingCents Int
+  taxCents      Int
+  totalCents    Int
+  createdAt     DateTime    @default(now())
+  items         OrderItem[]
+}
+
+model OrderItem {
+  id             String  @id @default(cuid())
+  orderId        String
+  productId      String
+  variant        String
+  quantity       Int
+  unitPriceCents Int
+  order          Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product        Product @relation(fields: [productId], references: [id])
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  rating    Int
+  title     String
+  body      String
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@index([productId])
+}
+
+model WishlistItem {
+  userId    String
+  productId String
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([userId, productId])
+}
+
+model RateLimit {
+  key     String   @id
+  count   Int
+  resetAt DateTime
+}
+
+model PasswordResetToken {
+  tokenHash String   @id
+  userId    String
+  expiresAt DateTime
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

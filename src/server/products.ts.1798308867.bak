@@ -1,0 +1,12 @@
+import "server-only";
+import { db } from "@/lib/db";
+
+export const getProducts = (category?: string, q?: string) =>
+  db.product.findMany({
+    where: {
+      active: true,
+      category,
+      OR: q ? [{ name: { contains: q, mode: "insensitive" } }, { summary: { contains: q, mode: "insensitive" } }] : undefined,
+    }, orderBy: { name: "asc" },
+  });
+export const getProduct = (id: string) => db.product.findFirst({ where: { id, active: true } });
