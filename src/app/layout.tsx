@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Lato, Montserrat } from "next/font/google";
+import { JetBrains_Mono, Lato, Montserrat } from "next/font/google";
 import { Header } from "@/components/layout/header";
 import { CartSheet } from "@/components/cart/cart-sheet";
 import { Suspense } from "react";
@@ -15,6 +15,7 @@ const display = Lato({
   weight: ["700", "900"],
   variable: "--font-display",
 });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono" });
 export const metadata: Metadata = {
   title: "Pompeii",
   description: "Objects for desk, kitchen and listening room.",
@@ -45,7 +46,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${display.variable}`}
+      className={`${sans.variable} ${display.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <body className="font-sans antialiased">
