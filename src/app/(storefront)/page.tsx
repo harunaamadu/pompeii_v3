@@ -12,7 +12,7 @@ import { EditorialSplit } from "@/components/home/editorial-split";
 import { QuickDealsStrip } from "@/components/home/quick-deals-strip";
 import { getRecommendations } from "@/server/recommendations";
 import { LOW_STOCK_THRESHOLD, RECENT_COOKIE } from "@/lib/shelf";
-import { CATALOG_PRODUCTS } from "../../../prisma/data/catalog";
+import { CATALOG_PRODUCTS } from "@/data/catalog";
 
 export const dynamic = "force-dynamic";
 

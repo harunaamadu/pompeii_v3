@@ -5,7 +5,7 @@ import { ShelfProductCard } from "@/components/product/shelf-product-card";
 import { auth } from "@/auth";
 import type { Product } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
-import { CATALOG_PRODUCTS } from "../../../prisma/data/catalog";
+import { CATALOG_PRODUCTS } from "@/data/catalog";
 
 // A hand-picked label, as in v2. It is not calculated from sales.
 const bestSellers = new Set(CATALOG_PRODUCTS.filter((p) => p.bestSeller).map((p) => p.id));

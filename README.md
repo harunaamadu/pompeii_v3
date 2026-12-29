@@ -1,25 +1,20 @@
-# Pompeii (Next.js)
+# Pompeii
 
-## Setup (Node 22+, PostgreSQL)
-    cp .env.example .env          # set DATABASE_URL
+Next.js 16, Tailwind v4, Prisma 7 (PostgreSQL), Auth.js, Zustand, shadcn/ui.
+
+## Setup
     npm install
-    npm install server-only
-    npx shadcn@latest init        # adds theme tokens and lib/utils
-    npx shadcn@latest add button card badge input sheet
-    npx prisma migrate dev --name init
+    cp .env.example .env    # fill in the values
+    npx prisma migrate dev
     npx prisma generate
-    npm run db:seed
+    npm run db:seed         # resets catalog prices and stock if rerun
     npm run dev
 
-## Steps, front end to back end
-1. Layout and theme: app/layout.tsx, globals.css, shadcn init.
-2. UI: components/ (layout, product, cart).
-3. Pages: app/page.tsx, app/products/[id]/page.tsx.
-4. Client state: stores/cart.ts (Zustand, persisted).
-5. Server: server/products.ts (reads), server/orders.ts (server action).
-6. Database: prisma/schema.prisma, seed.ts, lib/db.ts.
+Make an account admin: `npm run db:admin -- you@example.com`
 
-## Still to port from Vite/Firebase
-Sign-in and accounts, admin dashboard, reviews, wishlist, order history,
-registry, gift cards, hero and promo sections, search, currency and language,
-dark mode, GSAP animation, card payments.
+## Layout
+- `src/app`: routes (`(auth)`, `(storefront)`, `api`)
+- `src/components`: UI by feature
+- `src/server`: queries and server actions
+- `src/lib`, `src/stores`, `src/types`, `src/data`
+- `prisma`: schema, migrations, seed

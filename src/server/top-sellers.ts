@@ -1,7 +1,7 @@
 import "server-only";
 import type { Product } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
-import { CATALOG_PRODUCTS } from "../../prisma/data/catalog";
+import { CATALOG_PRODUCTS } from "@/data/catalog";
 
 /**
  * Products ranked by units ordered. Cancelled orders and unfinished online

@@ -23,6 +23,8 @@ export function Header({ user, isAdmin, wishlistCount, products }: Props) {
   const [searchQuery, setSearchQuery] = useState("");
   const [prefs, setPrefs] = useState({ city: "Milan", postalCode: "20121", language: "ENG", currency: "USD" });
 
+  const [cityDraft, setCityDraft] = useState("Milan");
+  const [postalDraft, setPostalDraft] = useState("20121");
   useEffect(() => {
     setMounted(true);
     void useCart.persist.rehydrate();
@@ -76,8 +78,6 @@ export function Header({ user, isAdmin, wishlistCount, products }: Props) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [locationOpen, setLocationOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
-  const [cityDraft, setCityDraft] = useState("Milan");
-  const [postalDraft, setPostalDraft] = useState("20121");
 
   const locationRef = useRef<HTMLDivElement | null>(null);
   const accountRef = useRef<HTMLDivElement | null>(null);

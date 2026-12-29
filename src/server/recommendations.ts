@@ -1,8 +1,8 @@
 import "server-only";
 import type { Product } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
-import { CATALOG_PRODUCTS, getPersonalizedRecommendations } from "../../prisma/data/catalog";
-import type { Product as CatalogProduct, ProductCategory } from "../../prisma/types/store";
+import { CATALOG_PRODUCTS, getPersonalizedRecommendations } from "@/data/catalog";
+import type { Product as CatalogProduct, ProductCategory } from "@/types/store";
 
 /** v2's "picks for you" scoring, fed with this customer's views, wishlist and orders. */
 export async function getRecommendations(
