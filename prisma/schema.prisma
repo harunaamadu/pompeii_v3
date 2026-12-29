@@ -26,6 +26,7 @@ enum OrderStatus {
 }
 
 model User {
+  questions    Question[]
   role         Role     @default(CUSTOMER)
   id           String   @id @default(cuid())
   name         String
@@ -41,6 +42,9 @@ model User {
 }
 
 model Product {
+  features       String[]    @default([])
+  questions      Question[]
+  views          ProductView[]
   id             String      @id
   sku            String      @unique
   name           String
@@ -138,4 +142,26 @@ model Subscriber {
   topics    String[]
   token     String   @unique
   createdAt DateTime @default(now())
+}
+
+model Question {
+  id        String   @id @default(cuid())
+  productId String
+  userId    String
+  body      String
+  answer    String?
+  createdAt DateTime @default(now())
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+}
+
+model ProductView {
+  productId String
+  visitor   String
+  seenAt    DateTime
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([productId, visitor])
 }

@@ -7,6 +7,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <nav className="flex gap-4 text-sm underline">
         <Link href="/admin">Products</Link>
         <Link href="/admin/orders">Orders</Link>
+        <Link href="/admin/questions">Questions</Link>
       </nav>
       {children}
     </div>

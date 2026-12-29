@@ -1,9 +1,19 @@
 "use client";
+import { useEffect, useState } from "react";
 import { Tabs } from "radix-ui";
 
 export function ProductTabs({ tabs }: { tabs: { id: string; label: string; content: React.ReactNode }[] }) {
+  const [value, setValue] = useState(tabs[0]?.id);
+  useEffect(() => {
+    const open = () => {
+      if (location.hash === "#questions") setValue("questions");
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, []);
   return (
-    <Tabs.Root defaultValue={tabs[0]?.id} className="grid gap-6 md:grid-cols-[200px_1fr] md:gap-10">
+    <Tabs.Root id="questions" value={value} onValueChange={setValue} className="grid gap-6 md:grid-cols-[200px_1fr] md:gap-10">
       <Tabs.List className="flex gap-6 overflow-x-auto border-b md:flex-col md:gap-4 md:border-0">
         {tabs.map((t) => (
           <Tabs.Trigger key={t.id} value={t.id}
