@@ -6,7 +6,7 @@ type CartState = {
   lines: CartLine[];
   open: boolean;
   setOpen: (open: boolean) => void;
-  add: (line: Omit<CartLine, "quantity">) => void;
+  add: (line: Omit<CartLine, "quantity">, quantity?: number) => void;
   setQuantity: (productId: string, variant: string, quantity: number) => void;
   clear: () => void;
 };
@@ -18,14 +18,14 @@ export const useCart = create<CartState>()(
       lines: [],
       open: false,
       setOpen: (open) => set({ open }),
-      add: (line) =>
+      add: (line, quantity = 1) =>
         set((s) => {
           const found = s.lines.some((l) => same(l, line.productId, line.variant));
           return {
             open: true,
             lines: found
-              ? s.lines.map((l) => (same(l, line.productId, line.variant) ? { ...l, quantity: Math.min(l.quantity + 1, 10) } : l))
-              : [...s.lines, { ...line, quantity: 1 }],
+              ? s.lines.map((l) => (same(l, line.productId, line.variant) ? { ...l, quantity: Math.min(l.quantity + quantity, 10) } : l))
+              : [...s.lines, { ...line, quantity: Math.min(quantity, 10) }],
           };
         }),
       setQuantity: (id, v, quantity) =>

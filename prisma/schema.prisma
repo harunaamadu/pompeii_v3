@@ -51,6 +51,7 @@ model Product {
   material       String
   dimensions     String
   imageUrl       String?
+  images         String[]    @default([])
   variants       String[]
   tags           String[]    @default([])
   stock          Int
