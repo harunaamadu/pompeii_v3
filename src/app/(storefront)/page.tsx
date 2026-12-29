@@ -13,6 +13,7 @@ import { QuickDealsStrip } from "@/components/home/quick-deals-strip";
 import { getRecommendations } from "@/server/recommendations";
 import { LOW_STOCK_THRESHOLD, RECENT_COOKIE } from "@/lib/shelf";
 import { CATALOG_PRODUCTS } from "@/data/catalog";
+import { NewsletterBanner } from "@/components/home/newsletter-banner";
 
 export const dynamic = "force-dynamic";
 
@@ -20,24 +21,39 @@ const QUICK_DEALS = [
   { id: "obsidian-nc1", title: "ANC Headphones" },
   { id: "alabaster-dome-lamp", title: "Alabaster Lamps" },
   { id: "solis-wool-speaker", title: "Portable Speakers" },
-  { id: "vesuvio-espresso-mk2", title: "Espresso Machines", subtitle: "Limited Run" },
+  {
+    id: "vesuvio-espresso-mk2",
+    title: "Espresso Machines",
+    subtitle: "Limited Run",
+  },
   { id: "strata-75-keyboard", title: "75% Keyboards" },
   { id: "monolith-headphone-stand", title: "Audio Stands" },
 ];
 
-const HERO_SLIDE_IDS = ["obsidian-nc1", "alabaster-dome-lamp", "vesuvio-espresso-mk2"];
+const HERO_SLIDE_IDS = [
+  "obsidian-nc1",
+  "alabaster-dome-lamp",
+  "vesuvio-espresso-mk2",
+];
 
 export default async function HomePage() {
   const [products, session] = await Promise.all([getProducts(), auth()]);
   // One representative product per category.
-  const categories = [...new Map(products.map((p) => [p.category, p])).values()];
+  const categories = [
+    ...new Map(products.map((p) => [p.category, p])).values(),
+  ];
 
-  const featured = HERO_SLIDE_IDS.flatMap((id) => products.find((p) => p.id === id) ?? []);
+  const featured = HERO_SLIDE_IDS.flatMap(
+    (id) => products.find((p) => p.id === id) ?? [],
+  );
   const slides = featured.length > 0 ? featured : categories.slice(0, 3);
 
   const [user, reviewStats] = await Promise.all([
     session?.user?.id
-      ? db.user.findUnique({ where: { id: session.user.id }, select: { name: true } })
+      ? db.user.findUnique({
+          where: { id: session.user.id },
+          select: { name: true },
+        })
       : null,
     db.review.groupBy({
       by: ["productId"],
@@ -47,7 +63,10 @@ export default async function HomePage() {
     }),
   ]);
   const ratings = Object.fromEntries(
-    reviewStats.map((r) => [r.productId, { count: r._count._all, average: r._avg.rating ?? 0 }]),
+    reviewStats.map((r) => [
+      r.productId,
+      { count: r._count._all, average: r._avg.rating ?? 0 },
+    ]),
   );
 
   const audioSaving = Math.max(
@@ -56,7 +75,8 @@ export default async function HomePage() {
       .filter((p) => p.category === "Audio" && p.compareAtCents)
       .map((p) => Math.round((1 - p.priceCents / p.compareAtCents!) * 100)),
   );
-  const imageOf = (id: string) => products.find((p) => p.id === id)?.imageUrl ?? null;
+  const imageOf = (id: string) =>
+    products.find((p) => p.id === id)?.imageUrl ?? null;
 
   const totalUnitsInStock = products.reduce((sum, p) => sum + p.stock, 0);
   const lowStockCount = products.filter(
@@ -64,8 +84,11 @@ export default async function HomePage() {
   ).length;
 
   // Recently viewed first, then filled up to five in catalog order, as in v2.
-  const recentIds = (await cookies()).get(RECENT_COOKIE)?.value.split(",") ?? [];
-  const order = [...new Set([...recentIds, ...CATALOG_PRODUCTS.map((p) => p.id)])];
+  const recentIds =
+    (await cookies()).get(RECENT_COOKIE)?.value.split(",") ?? [];
+  const order = [
+    ...new Set([...recentIds, ...CATALOG_PRODUCTS.map((p) => p.id)]),
+  ];
   const lastViewed = order
     .flatMap((id) => products.find((p) => p.id === id) ?? [])
     .slice(0, 5);
@@ -130,6 +153,9 @@ export default async function HomePage() {
 
       {/* 9. Quick deals strip */}
       <QuickDealsStrip deals={deals} />
+
+      {/* 10. Newsletter form */}
+      <NewsletterBanner />
     </div>
   );
 }

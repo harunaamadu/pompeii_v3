@@ -131,3 +131,10 @@ model PasswordResetToken {
   expiresAt DateTime
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
+
+model Subscriber {
+  email     String   @id
+  topics    String[]
+  token     String   @unique
+  createdAt DateTime @default(now())
+}

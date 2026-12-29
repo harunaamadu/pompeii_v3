@@ -46,15 +46,15 @@ export async function Footer() {
   ];
 
   return (
-    <footer className="bg-[#F6F1EA] dark:bg-[#111318] border-t border-[#E8DFD4] dark:border-[#22262F]">
+    <footer className="bg-primary/10 border-t border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-xs">
           {columns.map((column) => (
             <div key={column.title} className="space-y-2.5">
-              <h3 className="font-display font-bold text-[#141517] dark:text-[#F3F4F6]">
+              <h3 className="font-display font-bold">
                 {column.title}
               </h3>
-              <ul className="space-y-2 text-[#5E626A] dark:text-[#9CA3AF]">
+              <ul className="space-y-2 text-muted-foreground">
                 {column.links.map(([label, href]) => (
                   <li key={label}>
                     <Link href={href} className={linkClass}>
@@ -67,10 +67,10 @@ export async function Footer() {
           ))}
 
           <div className="space-y-2.5">
-            <h3 className="font-display font-bold text-[#141517] dark:text-[#F3F4F6]">
+            <h3 className="font-display font-bold text-muted-foreground">
               Payment &amp; Preferences
             </h3>
-            <ul className="space-y-2 text-[#5E626A] dark:text-[#9CA3AF]">
+            <ul className="space-y-2 text-muted-foreground">
               <li>Card Express Checkout</li>
               <li>Cash on Delivery</li>
               <li>
@@ -82,20 +82,20 @@ export async function Footer() {
         </div>
 
         <details className="group mt-8">
-          <summary className="inline-flex list-none items-center gap-1.5 text-xs font-semibold text-[#141517] dark:text-[#F3F4F6] cursor-pointer [&::-webkit-details-marker]:hidden">
+          <summary className="inline-flex list-none items-center gap-1.5 text-xs font-semibold cursor-pointer [&::-webkit-details-marker]:hidden">
             <span>View more information</span>
             <ChevronDown
               className="w-3.5 h-3.5 transition-transform group-open:rotate-180"
               aria-hidden="true"
             />
           </summary>
-          <p className="mt-3 text-xs text-[#5E626A] dark:text-[#9CA3AF] max-w-2xl leading-relaxed">
+          <p className="mt-3 text-xs text-muted-foreground max-w-2xl leading-relaxed">
             Stock levels shown on Pompeii come from the store&apos;s own inventory. Prices are listed
             in US dollars, and shipping is free on orders of $150 or more.
           </p>
         </details>
 
-        <div className="mt-8 pt-6 border-t border-[#E4DACD] dark:border-[#22262F] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[11px] text-[#7A7F87] dark:text-[#6B7280]">
+        <div className="mt-8 pt-6 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[11px] text-muted-foreground">
           <div className="flex flex-wrap gap-5">
             <span>Conditions of Use</span>
             <span>Privacy Notice</span>
